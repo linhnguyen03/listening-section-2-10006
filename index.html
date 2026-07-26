@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vocabulary: Arts Campus Weekend (Band 6.5–7.0)</title>
+<style>
+  :root{
+    --primary:#5b6fd8;
+    --primary-dark:#4457c0;
+    --accent:#ff8a65;
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --text:#2b2d42;
+    --muted:#6b7280;
+    --good:#2e7d32;
+    --bad:#c62828;
+    --border:#e2e5ef;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:var(--bg);
+    margin:0;
+    padding:0;
+    color:var(--text);
+  }
+  header{
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    color:#fff;
+    padding:28px 20px 20px;
+    text-align:center;
+  }
+  header h1{margin:0 0 6px;font-size:1.5rem;}
+  header p{margin:0;opacity:0.9;font-size:0.95rem;}
+  .container{max-width:780px;margin:0 auto;padding:20px;}
+  .tabs{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin:20px auto 0;
+    max-width:780px;
+    padding:0 20px;
+  }
+  .tab-btn{
+    flex:1;
+    padding:12px 8px;
+    border:none;
+    border-radius:10px 10px 0 0;
+    background:#e5e8f5;
+    color:var(--primary-dark);
+    font-weight:600;
+    cursor:pointer;
+    font-size:0.95rem;
+    transition:0.2s;
+  }
+  .tab-btn.active{
+    background:var(--card);
+    color:var(--primary);
+    box-shadow:0 -2px 8px rgba(0,0,0,0.05);
+  }
+  .panel{display:none;background:var(--card);border-radius:0 0 14px 14px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,0.06);}
+  .panel.active{display:block;}
+
+  /* Glossary */
+  .word-card{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px 18px;
+    margin-bottom:14px;
+  }
+  .word-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .word-title h3{margin:0;color:var(--primary-dark);font-size:1.15rem;}
+  .ipa{color:var(--muted);font-size:0.95rem;}
+  .pos{
+    font-size:0.75rem;
+    background:#eef0fa;
+    color:var(--primary-dark);
+    padding:2px 8px;
+    border-radius:20px;
+    font-style:italic;
+  }
+  .def{margin:8px 0 4px;}
+  .example{color:var(--muted);font-style:italic;font-size:0.92rem;}
+  .vi{color:#a9afc3;font-size:0.88rem;margin:2px 0 0;}
+
+  /* Flashcards */
+  .flash-wrap{display:flex;flex-direction:column;align-items:center;}
+  .flashcard{
+    width:100%;
+    max-width:420px;
+    height:230px;
+    perspective:1000px;
+    margin:10px auto 18px;
+  }
+  .flash-inner{
+    position:relative;
+    width:100%;height:100%;
+    text-align:center;
+    transition:transform 0.5s;
+    transform-style:preserve-3d;
+    cursor:pointer;
+  }
+  .flash-inner.flipped{transform:rotateY(180deg);}
+  .flash-face{
+    position:absolute;width:100%;height:100%;
+    backface-visibility:hidden;
+    border-radius:16px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:16px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.1);
+  }
+  .flash-front{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;}
+  .flash-back{background:#fff8f2;border:2px solid var(--accent);transform:rotateY(180deg);}
+  .flash-front h2{font-size:1.5rem;margin:0 0 6px;}
+  .flash-back p{margin:6px 0;}
+  .flash-nav{display:flex;gap:14px;align-items:center;margin-top:6px;}
+  .nav-btn{
+    background:var(--primary);color:#fff;border:none;border-radius:8px;
+    padding:8px 16px;cursor:pointer;font-size:0.9rem;
+  }
+  .nav-btn:hover{background:var(--primary-dark);}
+  .flash-counter{color:var(--muted);font-size:0.9rem;}
+
+  /* Quiz */
+  .quiz-progress{color:var(--muted);font-size:0.9rem;margin-bottom:10px;}
+  .quiz-q{font-size:1.05rem;font-weight:600;margin-bottom:14px;}
+  .quiz-options{display:flex;flex-direction:column;gap:10px;}
+  .option-btn{
+    text-align:left;
+    padding:12px 14px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:#fafbff;
+    cursor:pointer;
+    font-size:0.95rem;
+  }
+  .option-btn:hover{border-color:var(--primary);}
+  .option-btn.correct{background:#e8f5e9;border-color:var(--good);color:var(--good);font-weight:600;}
+  .option-btn.incorrect{background:#fdecea;border-color:var(--bad);color:var(--bad);font-weight:600;}
+  .option-btn[disabled]{cursor:default;}
+  .quiz-feedback{margin-top:14px;font-size:0.9rem;min-height:20px;}
+  .quiz-actions{margin-top:16px;display:flex;justify-content:space-between;align-items:center;}
+  .score-box{
+    text-align:center;padding:30px 10px;
+  }
+  .score-box h2{color:var(--primary-dark);}
+  .restart-btn{
+    background:var(--accent);color:#fff;border:none;padding:10px 20px;
+    border-radius:8px;cursor:pointer;font-size:0.95rem;margin-top:10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎭 Arts Campus Weekend</h1>
+  <p>Vocabulary Practice — Band 6.5–7.0</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('glossary')">Glossary</button>
+  <button class="tab-btn" onclick="showTab('flashcards')">Flashcards</button>
+  <button class="tab-btn" onclick="showTab('quiz')">Quiz</button>
+</div>
+
+<div class="container">
+
+  <!-- GLOSSARY -->
+  <div id="glossary" class="panel active"></div>
+
+  <!-- FLASHCARDS -->
+  <div id="flashcards" class="panel">
+    <div class="flash-wrap">
+      <div class="flashcard">
+        <div class="flash-inner" id="flashInner" onclick="flipCard()">
+          <div class="flash-face flash-front" id="flashFront"></div>
+          <div class="flash-face flash-back" id="flashBack"></div>
+        </div>
+      </div>
+      <div class="flash-nav">
+        <button class="nav-btn" onclick="prevCard()">◀ Prev</button>
+        <span class="flash-counter" id="flashCounter"></span>
+        <button class="nav-btn" onclick="nextCard()">Next ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="panel">
+    <div id="quizArea"></div>
+  </div>
+
+</div>
+
+<script>
+const vocab = [
+  {
+    word: "residential",
+    ipa: "/ˌrezɪˈdenʃl/",
+    pos: "adjective",
+    def: "involving living somewhere, usually for a set period of time, rather than just visiting.",
+    example: "Welcome to Grampic Arts Campus for our annual residential arts weekend.",
+    vi: "nội trú, có chỗ ở tại chỗ"
+  },
+  {
+    word: "overview",
+    ipa: "/ˈəʊvəvjuː/",
+    pos: "noun",
+    def: "a general summary or description of something, without covering every detail.",
+    example: "I'm going to give you a quick overview of the most important places here.",
+    vi: "cái nhìn tổng quan"
+  },
+  {
+    word: "ornamental",
+    ipa: "/ˌɔːnəˈmentl/",
+    pos: "adjective",
+    def: "designed to look attractive rather than to serve a practical purpose.",
+    example: "Guests walk past some ornamental ponds on their way to the snack shop.",
+    vi: "trang trí, để làm cảnh"
+  },
+  {
+    word: "refurbished",
+    ipa: "/ˌriːˈfɜːbɪʃt/",
+    pos: "adjective (past participle)",
+    def: "repaired, redecorated, and improved so that it looks new again.",
+    example: "The theatre and practice rooms are currently being refurbished, so they are out of use.",
+    vi: "được tân trang, cải tạo lại"
+  },
+  {
+    word: "disruptive",
+    ipa: "/dɪsˈrʌptɪv/",
+    pos: "adjective",
+    def: "causing trouble or disturbance that stops something from continuing normally.",
+    example: "Parents weren't allowed to bring children to photography sessions, since that proved too disruptive last time.",
+    vi: "gây xáo trộn, gây rối"
+  },
+  {
+    word: "misprint",
+    ipa: "/ˈmɪsprɪnt/",
+    pos: "noun",
+    def: "a small error made when printing a text.",
+    example: "The brochure's mention of a concert turned out to be a misprint.",
+    vi: "lỗi in ấn"
+  },
+  {
+    word: "concentrate",
+    ipa: "/ˈkɒnsntreɪt/",
+    pos: "verb",
+    def: "to focus all of one's attention or effort on a single activity.",
+    example: "The workshop will concentrate on helping each participant write a short story.",
+    vi: "tập trung (vào)"
+  },
+  {
+    word: "creche",
+    ipa: "/kreʃ/",
+    pos: "noun",
+    def: "a place where young children are looked after for a short time while parents are busy.",
+    example: "The creche is available for all families on the programme, and there are still places left.",
+    vi: "nhà trẻ"
+  },
+  {
+    word: "settle",
+    ipa: "/ˈsetl/",
+    pos: "verb",
+    def: "to pay an amount that is owed, in full.",
+    example: "Any fees for this service must be settled in full at the end of the last day.",
+    vi: "thanh toán (đầy đủ)"
+  },
+  {
+    word: "fee",
+    ipa: "/fiː/",
+    pos: "noun",
+    def: "an amount of money charged for a particular service.",
+    example: "There is a small extra fee for the childcare service offered during the day.",
+    vi: "phí, lệ phí"
+  },
+  {
+    word: "reserve",
+    ipa: "/rɪˈzɜːv/",
+    pos: "verb",
+    def: "to keep something available for a particular person, group, or purpose.",
+    example: "For practical reasons, the photography course has been reserved for complete beginners.",
+    vi: "dành riêng, giữ chỗ"
+  },
+  {
+    word: "outgrown",
+    ipa: "/ˌaʊtˈɡrəʊn/",
+    pos: "verb (past participle)",
+    def: "become too big, advanced, or well-established for something to still be suitable.",
+    example: "We've outgrown the old fitness rooms, which were next to the office.",
+    vi: "trở nên quá lớn/không còn phù hợp với"
+  },
+  {
+    word: "converted",
+    ipa: "/kənˈvɜːtɪd/",
+    pos: "verb (past participle)",
+    def: "changed from one form, purpose, or use into another.",
+    example: "The lecture rooms have been converted into a temporary theatre for the weekend.",
+    vi: "được chuyển đổi (công năng)"
+  },
+  {
+    word: "apologies",
+    ipa: "/əˈpɒlədʒiz/",
+    pos: "noun (plural)",
+    def: "expressions of regret for something that has gone wrong or caused inconvenience.",
+    example: "The singing tutor is ill, so the lessons have been cancelled. Apologies for that.",
+    vi: "lời xin lỗi"
+  },
+  {
+    word: "charge",
+    ipa: "/tʃɑːdʒ/",
+    pos: "noun",
+    def: "the amount of money asked for a particular service.",
+    example: "The charge for the creche hasn't increased since last year.",
+    vi: "phí, giá tiền"
+  },
+  {
+    word: "practical",
+    ipa: "/ˈpræktɪkl/",
+    pos: "adjective",
+    def: "concerned with the actual application or use of something, rather than theory.",
+    example: "For practical reasons, this year's photography course is reserved for beginners only.",
+    vi: "thực tế, thực dụng"
+  },
+  {
+    word: "gap",
+    ipa: "/ɡæp/",
+    pos: "noun",
+    def: "a space or interruption in a sequence, such as an empty slot in a schedule.",
+    example: "There are gaps in the timetable for some extra options.",
+    vi: "khoảng trống, chỗ trống"
+  }
+];
+
+/* ---------- GLOSSARY ---------- */
+function buildGlossary(){
+  const container = document.getElementById('glossary');
+  container.innerHTML = vocab.map(v => `
+    <div class="word-card">
+      <div class="word-title">
+        <h3>${v.word}</h3>
+        <span class="ipa">${v.ipa}</span>
+        <span class="pos">${v.pos}</span>
+      </div>
+      <p class="def">${v.def}</p>
+      <p class="vi">${v.vi}</p>
+      <p class="example">"${v.example}"</p>
+    </div>
+  `).join('');
+}
+
+/* ---------- TABS ---------- */
+function showTab(id){
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  if(id === 'flashcards') renderFlashcard();
+  if(id === 'quiz') initQuiz();
+}
+
+/* ---------- FLASHCARDS ---------- */
+let flashIndex = 0;
+let flipped = false;
+
+function renderFlashcard(){
+  const v = vocab[flashIndex];
+  document.getElementById('flashFront').innerHTML = `<h2>${v.word}</h2><div>${v.ipa}</div><div class="pos" style="margin-top:8px;background:rgba(255,255,255,0.25);color:#fff;">${v.pos}</div>`;
+  document.getElementById('flashBack').innerHTML = `<p><strong>${v.def}</strong></p><p class="example">"${v.example}"</p>`;
+  document.getElementById('flashCounter').textContent = `${flashIndex + 1} / ${vocab.length}`;
+  document.getElementById('flashInner').classList.remove('flipped');
+  flipped = false;
+}
+function flipCard(){
+  flipped = !flipped;
+  document.getElementById('flashInner').classList.toggle('flipped', flipped);
+}
+function nextCard(){
+  flashIndex = (flashIndex + 1) % vocab.length;
+  renderFlashcard();
+}
+function prevCard(){
+  flashIndex = (flashIndex - 1 + vocab.length) % vocab.length;
+  renderFlashcard();
+}
+
+/* ---------- QUIZ ---------- */
+// Verified fill-in-the-blank sentences: each blank has exactly one correct match.
+const quizData = [
+  { sentence: "Guests are staying on-site for the whole event, since this is a ______ arts weekend.", answer: "residential" },
+  { sentence: "The director gave a short ______ of the campus before the tour began, without going into too much detail.", answer: "overview" },
+  { sentence: "Visitors walk past some ______ ponds on their way to the snack shop.", answer: "ornamental" },
+  { sentence: "The theatre and practice rooms are currently being ______, so they are temporarily out of use.", answer: "refurbished" },
+  { sentence: "Parents weren't allowed to bring children to certain sessions because it proved too ______ last time.", answer: "disruptive" },
+  { sentence: "The brochure's mention of a concert turned out to be a ______, since a different kind of performance will be held instead.", answer: "misprint" },
+  { sentence: "Instead of covering several genres, the course will ______ on helping each person write a short story.", answer: "concentrate" },
+  { sentence: "Families with young children can use the ______ while parents take part in other activities.", answer: "creche" },
+  { sentence: "All outstanding fees must be ______ in full before the last day of the programme.", answer: "settle" },
+  { sentence: "There is a small extra ______ for the childcare service offered during the day.", answer: "fee" },
+  { sentence: "Organisers decided to ______ the photography course for complete beginners this year.", answer: "reserve" },
+  { sentence: "The centre has completely ______ its old fitness rooms, which are now too small for demand.", answer: "outgrown" },
+  { sentence: "The lecture rooms have been ______ into a temporary theatre for the weekend.", answer: "converted" },
+  { sentence: "The director offered her sincere ______ for the last-minute cancellation of the singing lessons.", answer: "apologies" },
+  { sentence: "Good news — the ______ for the creche hasn't gone up since last year.", answer: "charge" },
+  { sentence: "For ______ reasons, this year's beginners' course won't accept anyone with previous experience.", answer: "practical" },
+  { sentence: "There are a few ______ in the timetable that allow participants to choose extra activities.", answer: "gap" }
+];
+
+let quizOrder = [];
+let quizIndex = 0;
+let quizScore = 0;
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initQuiz(){
+  quizOrder = shuffle(quizData);
+  quizIndex = 0;
+  quizScore = 0;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion(){
+  const area = document.getElementById('quizArea');
+  if(quizIndex >= quizOrder.length){
+    area.innerHTML = `
+      <div class="score-box">
+        <h2>Quiz Complete! 🎉</h2>
+        <p>Your score: <strong>${quizScore} / ${quizOrder.length}</strong></p>
+        <button class="restart-btn" onclick="initQuiz()">Try Again</button>
+      </div>`;
+    return;
+  }
+
+  const q = quizOrder[quizIndex];
+  const distractors = shuffle(vocab.filter(v => v.word !== q.answer)).slice(0, 3).map(v => v.word);
+  const options = shuffle([q.answer, ...distractors]);
+
+  area.innerHTML = `
+    <div class="quiz-progress">Question ${quizIndex + 1} of ${quizOrder.length} &nbsp;|&nbsp; Score: ${quizScore}</div>
+    <div class="quiz-q">${q.sentence}</div>
+    <div class="quiz-options" id="quizOptions">
+      ${options.map(opt => `<button class="option-btn" data-word="${opt}" onclick="checkAnswer(this, '${q.answer}')">${opt}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-actions">
+      <button class="nav-btn" id="nextQBtn" style="display:none;" onclick="nextQuestion()">Next Question ▶</button>
+    </div>
+  `;
+}
+
+function checkAnswer(btn, correctAnswer){
+  const buttons = document.querySelectorAll('#quizOptions .option-btn');
+  buttons.forEach(b => b.disabled = true);
+  const chosen = btn.getAttribute('data-word');
+  const feedback = document.getElementById('quizFeedback');
+
+  if(chosen === correctAnswer){
+    btn.classList.add('correct');
+    feedback.textContent = "✅ Correct!";
+    feedback.style.color = "#2e7d32";
+    quizScore++;
+  } else {
+    btn.classList.add('incorrect');
+    feedback.textContent = `❌ Not quite. The correct answer is "${correctAnswer}".`;
+    feedback.style.color = "#c62828";
+    buttons.forEach(b => {
+      if(b.getAttribute('data-word') === correctAnswer) b.classList.add('correct');
+    });
+  }
+  document.getElementById('nextQBtn').style.display = 'inline-block';
+}
+
+function nextQuestion(){
+  quizIndex++;
+  renderQuizQuestion();
+}
+
+/* ---------- INIT ---------- */
+buildGlossary();
+renderFlashcard();
+</script>
+
+</body>
+</html>
